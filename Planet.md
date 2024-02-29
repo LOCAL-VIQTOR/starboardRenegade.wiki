@@ -5,7 +5,7 @@
         self.generateHex(hexField)
         self.generateName()
         self.generateStarport(d(2,6,0))
-        self.generateSize(d(2,6,-2)) # generateAtmosphere
+        self.generateSize(d(2,6,-2))
         self.generateAtmosphere(d(2,6,-7) + self.uwp[1])
         self.generate_climate()
         self.generate_hydrographics()
