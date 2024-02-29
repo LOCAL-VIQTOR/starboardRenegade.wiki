@@ -1,12 +1,12 @@
 ## Generating a Planet
 `planet.generate(self,hexField,printX)` is the main function for putting a planet together. `hexField` can be inspected under *Generating a Galaxy*, while `printX` is a boolean variable that will print out the planet details at the time of generation if `True`. Most likely, you will only want to print these details later than at their inception. I've modeled the structure of the wiki to follow the flow of this function.
 ```
-    def generate(self, hex_field, printX):
-        self.generate_hex(hexField)
-        self.generate_name()
-        self.generate_starport(d(2,6,0))
-        self.generate_size(d(2,6,-2))
-        self.generate_atmosphere(d(2,6,-7) + self.uwp[1])
+    def generate(self, hexField, printX):
+        self.generateHex(hexField)
+        self.generateName()
+        self.generateStarport(d(2,6,0))
+        self.generateSize(d(2,6,-2)) # generateAtmosphere
+        self.generateAtmosphere(d(2,6,-7) + self.uwp[1])
         self.generate_climate()
         self.generate_hydrographics()
         self.generate_population()
