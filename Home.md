@@ -1,8 +1,8 @@
 **Welcome to the `starboardRenegade` wiki!**
 
 The program's current architecture is as follows:
-1. Setup
-2. Planet Generator
+1. [Setup](https://github.com/LOCAL-VIQTOR/starboardRenegade/wiki/Setup)
+2. [Planet Generator](https://github.com/LOCAL-VIQTOR/starboardRenegade/wiki/Planet)
 3. Equipment
 4. Vessels
 5. Characters
