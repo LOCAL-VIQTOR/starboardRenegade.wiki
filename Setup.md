@@ -6,7 +6,7 @@
 ## Basic Functions
 - **`d(dice,base,mod)`** is the basic dice rolling function of the program. `dice` represents the number of dice to be rolled, `base` represents the die's denomination (D6, D10, D20, etc.), and `mod` is the modifier to the roll. 2D6+1 would be `d(2,6,1)`.
 ```
-def d(dice,base,mod):   # Dice Roller, 2D6+1 = d(2,6,1)
+def d(dice,base,mod):   
     result = mod
     for i in range(dice):
         result += random.randint(1,base)
@@ -18,3 +18,5 @@ def d(dice,base,mod):   # Dice Roller, 2D6+1 = d(2,6,1)
 - **`hexSwitch(number)`** translates an integer into a hexadecimal string. Used mostly in translating planet *UWPs* and *Vessel Codes*, it will return the number as a string unless it is in the double digits, in which case it will return `'A'` for `10` and `'B'` for `11`, all the way up to `'L'` for `20`.
 
 - **`alphaSwitch(numLet)`** translates `numLet` from either an integer to its respective letter string, or vice versa. `1` will return `'A'` and `'Z'` will return `26`. Used mostly in *Vessel Drive Performances*.
+
+- **`generateName()`** will generate and return the name of a random character. The first names are mostly traditional English/American first names, and the last names are a list of relatively applicable nouns. A middle initial will also be randomly added. This is an homage to "Toast of London". It is currently untied to a character generator so that it could be used in both the Traveller and Cyberpunk character generators.
