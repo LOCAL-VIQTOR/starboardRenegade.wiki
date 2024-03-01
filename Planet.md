@@ -4,7 +4,7 @@
     def generate(self, hexField, printX):
         self.generateHex(hexField)
         self.generateName()
-        self.generateStarport(d(2,6,0))
+        self.generateStarport(d(2,6,-2))
         self.generateSize(d(2,6,-2))
         self.generateAtmosphere(d(2,6,-7) + self.uwp[1])
         self.generateClimate()
@@ -21,8 +21,24 @@
             self.print()
             print()
 ```
+### Identification Details
 - **`planet.generateHex(self,hexField)`** takes the first hex string in the `hexField` list, sets it as `planet.hex`, and then removes it from the list so another planet can take the next one in line.
 - **`planet.generateName()`** has two lists that contain the beginning and end of the NATO phonetic alphabet, respectively. It will return a random combination of two of these (and a few other additions), followed by a number that represents its distance from that system's star, or other center of orbit.
+- **`planet.generateStarport(self,result)`** will take the `result` (in this random generation, 2D6-2) and separates them into grades of `'A'` through `'E'`, with `'X'` representing no starport at this location. This roll sets the first place of `planet.uwp`, `planet.starportQuality`, `planet.berthingCost` (the cost of landing at the starport), `planet.fuel` (the type of fuel available), and `planet.facilities` (the kind of repair facilities available).
+
+### Geographical Details
+- **`planet.generateSize(self,sizeResult)`** will take `sizeResult` (again, a 2D6-2) and set it as `planet.uwp[1]`, determine `planet.size` in kilometers, and set an appropriate `planet.surfaceGravity`, which is listed as a percentage of Earth's gravity (%gs). If there is no noticable gravity, `planet.negligibleGravity` will be set to `True`. Planets with a `surfaceGravity` less than `0.75` will have `planet.lowGravity` set to `True`, and likewise over `1.25` will have `planet.highGravity`. Both of these indicate an acclimation period of 1D6 weeks until the players are accustomed. 
+- **`planet.genrateAtmosphere(self,atmosphereResult)`** takes the `atmosphereResult` roll of 2D6-7+`planet.uwp[1]` (the `planet.size`), restricts the number to between `0` and `15` to represent the 16 styles of atmosphere, and sets that as `planet.uwp[2]`. From there, it sets `planet.atmosphere` and its associated values based on that result, along with `planet.taintedAtmosphere` if it is applicable. It will also set the *Personal Protective Equipment (PPE)*, which determines which equipment would be needed to walk on the surface: `planet.vaccSuit`, `planet.respirator`, `planet.filter`, `planet.airSupply`, and `planet.ppeVaries`.
+- **`planet.generateClimate(self)`** determines the average climate based on the atmospheric level, `planet.uwp[2]` and a roll of 2D6. The result of which will set `planet.climate` as a list: `[tempLow,tempHigh,'Climate Type']`, the temperatures listed in Celsius. If `planet.uwp[2]` is `1` or `2`, it will also flag `planet.temperatureSwings`, which indicates that that temperature will swing wildly following the planet's circadian rhythm, from freezing cold to roasting hot. A planet can be `'Frozen'`, `'Cold'`, `'Temperate'`, `'Hot'`, or `'Roasting'`. It is not reflected in `planet.uwp`.
+- **`planet.generateHydrographics(self)`** sets `planet.uwp[3]` based off a 2D6 roll with a modifier based on `planet.uwp[2]` (atmosphere) and `planet.climate`. From `planet.uwp[3]`, `planet.hydrosphere` is set and represents the percent of the planet's landmass that is covered in water. `earth.hydrosphere` would be `0.71`.
+
+### Socioeconomic Details
+- **`planet.generatePopulation`** will set `planet.uwp[4]` with a 2D6-2 roll and will represent 10^`uwp[4]` members of the population, using `math.pow()`. It will then set `planet.population` to a random integer between the original `math.pow()` equation and 10x that amount for the exact population of the planet. Dividing the population by the `planet.size` will give you the average number of members per square kilometer, `planet.populationDensity`. 
+- *Gameplay Note: For humans, a "people crush" at rowdy and overcrowded events starts to become a danger at around 5 people per meter. For this purpose, a `planet.populationDensity` of 5,000 represents `1 SCI`, which stands for Sophont Crush Index. Anything exceeding `0.8 SCI` will have to take careful infrastructure endeavors to provide people places to live without extreme, daily riots.* 
+- **`planet.governmentTypes`** and **`planet.cultureTypes`** are both lists of governments and cultures respectively that will return an instance, like `'Representative Democracy'` for a government or `'Deceptive'` for a cultural trait. They are used only in the next function:
+- **`planet.generateGovernmentAndCulture`** sets `planet.uwp[5]` to 2D6-7+`planet.uwp[4]`. If the government is `'Balkanization'`, then `planet.balkanization = True`. It will then set the `planet.government` tag with `planet.governmentTypes(self.uwp[5])` and the `planet.culture` tag with a result from `planet.cultureTypes(dsixtysix(0,0))`.
+
+***
 
 ## Generating a Galaxy
 - **`generateHexList(rows,columns)`** will create and return a list of strings that represent spaces on a hex map. The product of `rows` and `columns` represents the total number of hexes that can be created. In a four-digit string, each row is represented in the ones place, while each column is represented in the hundreds place. Therefore, `generateHexList(5,5)` would return a list of hexes ranging from `'0101'` to `'0505'`. Each of these hexes is given a 50% chance of containing a world, and only those hexes which have been approved for world generation will be returned in the list.
